@@ -1,0 +1,1763 @@
+@prefix : <http://example.org/talent-ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://example.org/talent-ontology#> .
+
+<http://example.org/talent-ontology> rdf:type owl:Ontology ;
+                                      owl:versionIRI <http://example.org/talent-ontology/0.5.2> ;
+                                      rdfs:comment "本文件包含人才评估维度及行为指标的名称、定义和层级；为相关类保留中文标签、英文标签和中文定义注释。"@zh ;
+                                      rdfs:label "Talent Assessment Ontology"@en ,
+                                                 "人才能力评估本体"@zh ;
+                                      owl:versionInfo "0.5.2-taxonomy-definitions" .
+
+
+#################################################################
+#    Object properties
+#################################################################
+
+###  http://example.org/talent-ontology#hasBehaviorIndicator
+:hasBehaviorIndicator
+    a owl:ObjectProperty ;
+    rdfs:domain :TalentDimension ;
+    rdfs:range :BehaviorIndicator ;
+    rdfs:label "对应行为指标"@zh ;
+    rdfs:label "Has Behavior Indicator"@en ;
+    rdfs:comment
+        "用于关联具体能力维度实例与其对应的行为指标实例。"@zh .
+
+
+#################################################################
+#    Classes
+#################################################################
+###  http://example.org/talent-ontology#AchievementMotivation
+:AchievementMotivation rdf:type owl:Class ;
+                       rdfs:subClassOf :MotivationDimension ;
+                       rdfs:comment "个体希望完成具有挑战性的任务、达到或超越较高绩效标准，并通过成果证明自身表现的驱动力。"@zh ;
+                       rdfs:label "Achievement Motivation"@en ,
+                                  "成就动机"@zh .
+
+
+###  http://example.org/talent-ontology#AchievementValue
+:AchievementValue rdf:type owl:Class ;
+                  rdfs:subClassOf :ValueDimension ;
+                  rdfs:comment "重视通过展现能力和达到社会认可的标准而取得成功与卓越表现。"@zh ;
+                  rdfs:label "Achievement"@en ,
+                             "成就"@zh .
+
+
+###  http://example.org/talent-ontology#ActiveLearning
+:ActiveLearning rdf:type owl:Class ;
+                rdfs:subClassOf :LearningAbility ;
+                rdfs:comment "个体能够结合工作要求和自身能力主动识别知识或技能缺口，明确学习需求，寻找和选择学习资源，设定学习目标并发起有目的的学习活动的能力。"@zh ;
+                rdfs:label "Active Learning Ability"@en ,
+                           "主动学习能力"@zh .
+
+
+###  http://example.org/talent-ontology#Adaptability
+:Adaptability rdf:type owl:Class ;
+    rdfs:subClassOf :SoftSkillDimension ;
+    rdfs:comment "个体面对工作环境、任务要求或外部情境变化，以及信息不完整、情况模糊或结果难以预测的情境时，能够识别变化与关键不确定因素，灵活调整判断、工作方式和行动安排，以适应新要求并保持有效行动的能力。"@zh ;
+    rdfs:label "Adaptability"@en ,
+               "适应能力"@zh .
+
+
+###  http://example.org/talent-ontology#AdaptabilityToChange
+:AdaptabilityToChange rdf:type owl:Class ;
+    rdfs:subClassOf :Adaptability ;
+    rdfs:comment "当工作任务、流程、技术、角色或组织要求发生变化时，能够识别变化内容及其影响，及时调整原有工作方式和行动安排，并将新的工作要求落实到实际工作中的能力。"@zh ;
+    rdfs:label "Adaptability to Change"@en ,
+               "变化适应能力"@zh .
+
+
+###  http://example.org/talent-ontology#AffiliationMotivation
+:AffiliationMotivation rdf:type owl:Class ;
+                       rdfs:subClassOf :MotivationDimension ;
+                       rdfs:comment "个体希望建立、维持或修复积极、温暖的人际关系，并获得关系联结和群体归属的驱动力。"@zh ;
+                       rdfs:label "Affiliation Motivation"@en ,
+                                  "亲和动机"@zh .
+
+
+###  http://example.org/talent-ontology#Agreeableness
+:Agreeableness rdf:type owl:Class ;
+               rdfs:subClassOf :PersonalityDimension ;
+               rdfs:comment "个体在人际关系中倾向于友善、信任、体谅、合作和关注他人感受的稳定程度。"@zh ;
+               rdfs:label "Agreeableness"@en ,
+                          "宜人性"@zh .
+
+
+###  http://example.org/talent-ontology#AsksClarifyingQuestions
+:AsksClarifyingQuestions rdf:type owl:Class ;
+                         rdfs:subClassOf :ClarificationSeeking ;
+                         rdfs:comment "当对方表达存在歧义、信息不完整或含义不明确时，提出具体问题以消除理解上的疑惑。"@zh ;
+                         rdfs:label "Asks Clarifying Questions"@en ,
+                                    "提出澄清问题"@zh .
+
+
+###  http://example.org/talent-ontology#AsksRelevantFollowUpQuestions
+:AsksRelevantFollowUpQuestions rdf:type owl:Class ;
+                               rdfs:subClassOf :ClarificationSeeking ;
+                               rdfs:comment "围绕对方已经表达的内容，进一步询问相关细节或尚未明确但影响理解的重要信息。"@zh ;
+                               rdfs:label "Asks Relevant Follow-up Questions"@en ,
+                                          "追问相关信息"@zh .
+
+
+###  http://example.org/talent-ontology#AttentiveListening
+:AttentiveListening rdf:type owl:Class ;
+                    rdfs:subClassOf :ListeningAbilityBehaviorIndicator ;
+                    rdfs:comment "在沟通过程中持续关注讲话者及其表达，给予对方充分表达空间，并通过适当反馈表明自己正在认真倾听。"@zh ;
+                    rdfs:label "Attentive Listening"@en ,
+                               "专注倾听"@zh .
+
+
+###  http://example.org/talent-ontology#AutonomyMotivation
+:AutonomyMotivation rdf:type owl:Class ;
+                    rdfs:subClassOf :MotivationDimension ;
+                    rdfs:comment "个体希望在工作方式、行动安排和决策过程中拥有选择空间，并能够按照自己认可的方式开展工作的驱动力。"@zh ;
+                    rdfs:label "Autonomy Motivation"@en ,
+                               "自主权动机"@zh .
+
+
+###  http://example.org/talent-ontology#AvoidsInterrupting
+:AvoidsInterrupting rdf:type owl:Class ;
+                    rdfs:subClassOf :AttentiveListening ;
+                    rdfs:comment "在对方表达过程中避免不必要的插话、抢话或提前转移话题，给予对方充分完成表达的机会。"@zh ;
+                    rdfs:label "Avoids Interrupting"@en ,
+                               "避免打断"@zh .
+
+
+###  http://example.org/talent-ontology#BehaviorIndicator
+:BehaviorIndicator rdf:type owl:Class ;
+                   rdfs:label "Behavior Indicator"@en ,
+                              "行为指标"@zh .
+
+
+###  http://example.org/talent-ontology#BenevolenceValue
+:BenevolenceValue rdf:type owl:Class ;
+                  rdfs:subClassOf :ValueDimension ;
+                  rdfs:comment "重视维护和促进与自己经常接触、关系密切的人群的福祉，愿意关心并帮助身边的人。"@zh ;
+                  rdfs:label "Benevolence"@en ,
+                             "仁爱"@zh .
+
+
+###  http://example.org/talent-ontology#ChecksUnderstanding
+:ChecksUnderstanding rdf:type owl:Class ;
+                     rdfs:subClassOf :UnderstandingConfirmation ;
+                     rdfs:comment "通过确认性提问等方式，主动核对自己对对方表达的理解是否准确，并根据对方反馈进行修正。"@zh ;
+                     rdfs:label "Checks Understanding"@en ,
+                                "核对理解准确性"@zh .
+
+
+###  http://example.org/talent-ontology#ClarificationSeeking
+:ClarificationSeeking rdf:type owl:Class ;
+                      rdfs:subClassOf :ListeningAbilityBehaviorIndicator ;
+                      rdfs:comment "围绕对方表达中不明确、不完整或需要进一步了解的内容提出适当问题，以澄清含义并获取相关信息。"@zh ;
+                      rdfs:label "Clarification Seeking"@en ,
+                                 "澄清提问"@zh .
+
+
+###  http://example.org/talent-ontology#ClarityOfIdeas
+:ClarityOfIdeas rdf:type owl:Class ;
+                rdfs:subClassOf :ExpressionQuality ;
+                rdfs:comment "能够明确表达自己的观点、意图和主张，使他人能够准确理解表达者希望传达的核心意思。"@zh ;
+                rdfs:label "Clarity OfIdeas"@en ,
+                           "观点清晰"@zh .
+
+
+###  http://example.org/talent-ontology#CollaborationAbility
+:CollaborationAbility rdf:type owl:Class ;
+                      rdfs:subClassOf :GeneralCompetencyDimension ;
+                      rdfs:comment "个体能够围绕共同任务与团队成员分享必要信息和资源、主动互助、协调相互依赖的工作、对齐共同目标，并建设性地处理协作分歧，以实现共同任务目标的能力。"@zh ;
+                      rdfs:label "Teamwork Ability"@en ,
+                                 "团队协作能力"@zh .
+
+
+###  http://example.org/talent-ontology#CommunicationAbility
+:CommunicationAbility rdf:type owl:Class ;
+                      rdfs:subClassOf :GeneralCompetencyDimension ;
+                      rdfs:comment "个体围绕共同任务或目的，清晰传递信息、准确理解他人信息，并通过互动建立共同理解、协调行动的能力。"@zh ;
+                      rdfs:label "Communication Ability"@en ,
+                                 "沟通能力"@zh .
+
+
+###  http://example.org/talent-ontology#CommunicationBehaviorIndicator
+:CommunicationBehaviorIndicator rdf:type owl:Class ;
+                                rdfs:subClassOf :GeneralCompetenceBehaviorIndicator ;
+                                rdfs:label "Communication Ability Behavior Indicator"@en ,
+                                           "沟通能力行为指标"@zh .
+
+
+###  http://example.org/talent-ontology#CompetenceMotivation
+:CompetenceMotivation rdf:type owl:Class ;
+                      rdfs:subClassOf :MotivationDimension ;
+                      rdfs:comment "个体希望掌握某一领域、提升自身能力，并在活动中体验有效、熟练和持续成长的驱动力。"@zh ;
+                      rdfs:label "Competence Motivation"@en ,
+                                 "胜任动机"@zh .
+
+
+###  http://example.org/talent-ontology#ConciseExpression
+:ConciseExpression rdf:type owl:Class ;
+                   rdfs:subClassOf :ExpressionQuality ;
+                   rdfs:comment "能够使用适当的语言和篇幅传递必要信息，避免重复、冗余和无关内容，同时保留理解核心意思所需的信息。"@zh ;
+                   rdfs:label "Concise Expression"@en ,
+                              "简洁表达"@zh .
+
+
+###  http://example.org/talent-ontology#ConformityValue
+:ConformityValue rdf:type owl:Class ;
+                 rdfs:subClassOf :ValueDimension ;
+                 rdfs:comment "重视克制可能伤害或冒犯他人、扰乱互动秩序的行为，并遵守社会期待、规则和规范。"@zh ;
+                 rdfs:label "Conformity"@en ,
+                            "遵从"@zh .
+
+
+###  http://example.org/talent-ontology#Conscientiousness
+:Conscientiousness rdf:type owl:Class ;
+                   rdfs:subClassOf :PersonalityDimension ;
+                   rdfs:comment "个体在行为上倾向于有组织、有计划、自律、可靠并坚持完成责任和目标的稳定程度。"@zh ;
+                   rdfs:label "Conscientiousness"@en ,
+                              "尽责性"@zh .
+
+
+###  http://example.org/talent-ontology#ConsistencyOfExpression
+:ConsistencyOfExpression rdf:type owl:Class ;
+                         rdfs:subClassOf :InformationOrganization ;
+                         rdfs:comment "在连续表达中保持观点、概念和事实的一致性，避免出现相互矛盾或前后含义不一致的表述。"@zh ;
+                         rdfs:label "Consistency Of Expression"@en ,
+                                    "前后一致"@zh .
+
+
+###  http://example.org/talent-ontology#CooperativeSupportAbility
+:CooperativeSupportAbility rdf:type owl:Class ;
+                           rdfs:subClassOf :CollaborationAbility ;
+                           rdfs:comment "个体能够围绕共同任务及时分享必要信息和经验，主动提供或寻求帮助，并履行协作承诺，支持团队成员完成任务的能力。"@zh ;
+                           rdfs:label "Mutual Support Ability"@en ,
+                                      "互助支持能力"@zh .
+
+
+###  http://example.org/talent-ontology#Delegation
+:Delegation rdf:type owl:Class ;
+            rdfs:subClassOf :LeadershipAbility ;
+            rdfs:comment "个体能够根据成员能力和任务要求合理分配任务、明确责任、授予相应决策权限并提供必要资源，通过工作辅导和发展机会促进成员自主完成任务与持续成长的能力。"@zh ;
+            rdfs:label "Team Empowerment Ability"@en ,
+                       "团队赋能能力"@zh .
+
+
+###  http://example.org/talent-ontology#DirectionSetting
+:DirectionSetting rdf:type owl:Class ;
+                  rdfs:subClassOf :LeadershipAbility ;
+                  rdfs:comment "个体能够结合组织战略和内外部环境变化，明确团队或组织的发展方向及关键目标，阐明方向的价值和意义，并将方向转化为团队工作重点，使团队行动与整体方向保持一致的能力。"@zh ;
+                  rdfs:label "Direction Setting Ability"@en ,
+                             "方向引领能力"@zh .
+
+
+###  http://example.org/talent-ontology#EmotionalRegulation
+:EmotionalRegulation rdf:type owl:Class ;
+                     rdfs:subClassOf :Resilience ;
+                     rdfs:comment "个体能够觉察和理解自身情绪，调节情绪的强度、持续时间及表达方式，使其与当前任务和情境相适应的能力。"@zh ;
+                     rdfs:label "Emotion Regulation Ability"@en ,
+                                "情绪调节能力"@zh .
+
+
+###  http://example.org/talent-ontology#EmotionalStability
+:EmotionalStability rdf:type owl:Class ;
+                    rdfs:subClassOf :PersonalityDimension ;
+                    rdfs:comment "个体在面对压力、挫折和不确定事件时，较少出现强烈且持续的负面情绪反应，并较容易保持情绪平稳的倾向。"@zh ;
+                    rdfs:label "Emotional Stability"@en ,
+                               "情绪稳定性"@zh .
+
+
+###  http://example.org/talent-ontology#Empathy
+:Empathy rdf:type owl:Class ;
+         rdfs:subClassOf :CommunicationAbility ;
+         rdfs:comment "个体能够识别并理解他人的情绪、观点和处境，从对方立场理解其需要，并作出适当回应的能力。"@zh ;
+         rdfs:label "Empathy Ability"@en ,
+                    "共情能力"@zh .
+
+
+###  http://example.org/talent-ontology#EmpathyAbilityBehaviorIndicator
+:EmpathyAbilityBehaviorIndicator rdf:type owl:Class ;
+                                 rdfs:subClassOf :CommunicationBehaviorIndicator ;
+                                 rdfs:comment "用于组织和描述个体在理解他人处境、营造适宜互动环境以及解释他人信号时所表现出的可观察行为指标。"@zh ;
+                                 rdfs:label "Empathy Ability Behavior Indicator"@en ,
+                                            "共情能力行为指标"@zh .
+
+
+###  http://example.org/talent-ontology#AppraisesContext
+:AppraisesContext rdf:type owl:Class ;
+                  rdfs:subClassOf :EmpathyAbilityBehaviorIndicator ;
+                  rdfs:comment "能够了解他人的背景、经历、关系、立场、观点和情绪，识别影响其当前状态的关键情境因素，并尝试从对方视角理解其处境。"@zh ;
+                  rdfs:label "Appraises Context"@en ,
+                             "评估他人情境"@zh .
+
+
+###  http://example.org/talent-ontology#FacilitatesEnvironment
+:FacilitatesEnvironment rdf:type owl:Class ;
+                         rdfs:subClassOf :EmpathyAbilityBehaviorIndicator ;
+                         rdfs:comment "能够通过选择或调整沟通场所、互动安排及自身呈现方式，营造使他人感到舒适、自在并能够表达其想法和感受的互动环境。"@zh ;
+                         rdfs:label "Facilitates Environment"@en ,
+                                    "营造适宜环境"@zh .
+
+
+###  http://example.org/talent-ontology#InterpretsSignals
+:InterpretsSignals rdf:type owl:Class ;
+                   rdfs:subClassOf :EmpathyAbilityBehaviorIndicator ;
+                   rdfs:comment "能够结合互动情境，对他人的语言、非语言表现、语气和行为线索进行解释，理解其可能表达的感受、态度或意图，并避免将个人假设或偏见强加于对方。"@zh ;
+                   rdfs:label "Interprets Signals"@en ,
+                              "解读他人信号"@zh .
+
+
+###  http://example.org/talent-ontology#Expression
+:Expression rdf:type owl:Class ;
+            rdfs:subClassOf :CommunicationAbility ;
+            rdfs:comment "个体能够根据沟通目的组织观点和信息，以清晰、有逻辑且适合受众的方式进行口头或书面表达。"@zh ;
+            rdfs:label "Expression Ability"@en ,
+                       "表达能力"@zh .
+
+
+###  http://example.org/talent-ontology#ExpressionAbilityBehaviorIndicator
+:ExpressionAbilityBehaviorIndicator rdf:type owl:Class ;
+                                    rdfs:subClassOf :CommunicationBehaviorIndicator ;
+                                    rdfs:label "Expression Ability Behavior Indicator"@en ,
+                                               "表达能力行为指标"@zh .
+
+
+###  http://example.org/talent-ontology#ExpressionQuality
+:ExpressionQuality rdf:type owl:Class ;
+                   rdfs:subClassOf :ExpressionAbilityBehaviorIndicator ;
+                   rdfs:comment "通过清晰、准确、简洁的语言传递观点和信息，使表达内容容易理解、含义明确且没有不必要的冗余。"@zh ;
+                   rdfs:label "Expression Quality"@en ,
+                              "表达质量"@zh .
+
+
+###  http://example.org/talent-ontology#Extraversion
+:Extraversion rdf:type owl:Class ;
+              rdfs:subClassOf :PersonalityDimension ;
+              rdfs:comment "个体倾向于从社会互动和外部活动中获得能量，并表现出社交主动性、活跃度、表达性和一定的主导倾向。"@zh ;
+              rdfs:label "Extraversion"@en ,
+                         "外向性"@zh .
+
+
+###  http://example.org/talent-ontology#GeneralCompetenceBehaviorIndicator
+:GeneralCompetenceBehaviorIndicator rdf:type owl:Class ;
+                                    rdfs:subClassOf :BehaviorIndicator ;
+                                    rdfs:label "General Competence Behavior Indicator"@en ,
+                                               "通用能力行为指标"@zh .
+
+
+###  http://example.org/talent-ontology#GeneralCompetencyDimension
+:GeneralCompetencyDimension rdf:type owl:Class ;
+                            rdfs:subClassOf :TalentDimension ;
+                            rdfs:comment "能够跨越多个岗位或专业领域迁移应用、支持工作有效开展的能力集合，具体表现仍需结合岗位任务和情境判断。"@zh ;
+                            rdfs:label "General Competency"@en ,
+                                       "通用能力"@zh .
+
+
+###  http://example.org/talent-ontology#GoalManagementAbility
+:GoalManagementAbility rdf:type owl:Class ;
+    rdfs:subClassOf :SelfManagement ;
+    rdfs:comment "个体能够根据工作职责和要求设定明确的个人目标，将总体目标分解为阶段性目标，持续跟踪目标进展，并根据实际情况调整目标实现计划的能力。"@zh ;
+    rdfs:label "Goal Management Ability"@en ,
+               "目标管理能力"@zh .
+
+
+###  http://example.org/talent-ontology#HedonismValue
+:HedonismValue rdf:type owl:Class ;
+               rdfs:subClassOf :ValueDimension ;
+               rdfs:comment "重视个人的快乐、愉悦和感官享受，并认为享受生活本身具有重要价值。"@zh ;
+               rdfs:label "Hedonism"@en ,
+                          "享乐"@zh .
+
+
+###  http://example.org/talent-ontology#InformationCompleteness
+:InformationCompleteness rdf:type owl:Class ;
+                         rdfs:subClassOf :InformationOrganization ;
+                         rdfs:comment "能够完整传达实现有效理解所必需的背景、事实、条件和结论，避免遗漏影响信息理解的重要内容。"@zh ;
+                         rdfs:label "Information Completeness"@en ,
+                                    "关键信息完整"@zh .
+
+
+###  http://example.org/talent-ontology#InformationOrganization
+:InformationOrganization rdf:type owl:Class ;
+                         rdfs:subClassOf :ExpressionAbilityBehaviorIndicator ;
+                         rdfs:comment "对表达内容进行选择、排序、归纳和完整呈现，使信息具有清晰的组织结构，便于他人理解和获取核心信息。"@zh ;
+                         rdfs:label "Information Organization"@en ,
+                                    "信息组织"@zh .
+
+
+###  http://example.org/talent-ontology#InformationSummarization
+:InformationSummarization rdf:type owl:Class ;
+                          rdfs:subClassOf :InformationOrganization ;
+                          rdfs:comment "能够从多个事实、观点或复杂信息中提炼共同要点，形成简明的总结或结论，同时保留原始信息的核心含义。"@zh ;
+                          rdfs:label "Information Summarization"@en ,
+                                     "归纳总结"@zh .
+
+
+###  http://example.org/talent-ontology#KeyPointEmphasis
+:KeyPointEmphasis rdf:type owl:Class ;
+                  rdfs:subClassOf :InformationOrganization ;
+                  rdfs:comment "能够识别表达内容中的核心信息，区分主要观点与次要信息，并通过内容安排和表达方式突出关键要点。"@zh ;
+                  rdfs:label "Key Point Emphasis"@en ,
+                             "重点突出"@zh .
+
+
+###  http://example.org/talent-ontology#KnowledgeComprehensionAbility
+:KnowledgeComprehensionAbility rdf:type owl:Class ;
+                               rdfs:subClassOf :LearningAbility ;
+                               rdfs:comment "个体能够准确理解新知识的核心概念、关键内容和基本原理，梳理知识之间的逻辑关系，并理解知识的适用范围和条件的能力。"@zh ;
+                               rdfs:label "Knowledge Comprehension Ability"@en ,
+                                          "知识理解能力"@zh .
+
+
+###  http://example.org/talent-ontology#KnowledgeTransfer
+:KnowledgeTransfer rdf:type owl:Class ;
+                   rdfs:subClassOf :LearningAbility ;
+                   rdfs:comment "个体能够从已有知识和经验中识别可迁移的原理或方法，将其应用于不同于原学习情境的新任务或新问题，并根据新情境调整应用方式的能力。"@zh ;
+                   rdfs:label "Knowledge Transfer Ability"@en ,
+                              "知识迁移能力"@zh .
+
+
+###  http://example.org/talent-ontology#LeadershipAbility
+:LeadershipAbility rdf:type owl:Class ;
+                   rdfs:subClassOf :GeneralCompetencyDimension ;
+                   rdfs:comment "个体能够明确团队发展方向，赋能和激励成员，协调资源并管理绩效，带领团队实现共同目标的能力。"@zh ;
+                   rdfs:label "Leadership Ability"@en ,
+                              "领导能力"@zh .
+
+
+###  http://example.org/talent-ontology#LearningAbility
+:LearningAbility rdf:type owl:Class ;
+                 rdfs:subClassOf :SoftSkillDimension ;
+                 rdfs:comment "个体能够主动识别学习需求，获取、理解和整合新知识，将所学应用于新情境，并通过反思评价持续优化学习过程的能力。"@zh ;
+                 rdfs:label "Learning Ability"@en ,
+                            "学习能力"@zh .
+
+
+###  http://example.org/talent-ontology#LearningReflectionAbility
+:LearningReflectionAbility rdf:type owl:Class ;
+                           rdfs:subClassOf :LearningAbility ;
+                           rdfs:comment "个体能够回顾学习过程和结果，对照学习目标评价掌握程度，识别理解偏差和学习策略不足，并据此调整后续学习方法的能力。"@zh ;
+                           rdfs:label "Learning Reflection Ability"@en ,
+                                      "学习反思能力"@zh .
+
+
+###  http://example.org/talent-ontology#LifestyleMotivation
+:LifestyleMotivation rdf:type owl:Class ;
+                     rdfs:subClassOf :MotivationDimension ;
+                     rdfs:comment "个体希望工作安排与其家庭、健康、个人兴趣及生活节奏相协调，并维持可接受的整体生活方式的驱动力。"@zh ;
+                     rdfs:label "Lifestyle Motivation"@en ,
+                                "生活方式动机"@zh .
+
+
+###  http://example.org/talent-ontology#Listening
+:Listening rdf:type owl:Class ;
+           rdfs:subClassOf :CommunicationAbility ;
+           rdfs:comment "个体能够给予对方充分注意，理解其表达的事实、观点和意图，并通过澄清、复述或追问确认理解准确性。"@zh ;
+           rdfs:label "Listening Ability"@en ,
+                      "倾听能力"@zh .
+
+
+###  http://example.org/talent-ontology#ListeningAbilityBehaviorIndicator
+:ListeningAbilityBehaviorIndicator rdf:type owl:Class ;
+                                   rdfs:subClassOf :CommunicationBehaviorIndicator ;
+                                   rdfs:comment "在沟通过程中，持续关注讲话者的表达，理解其传递的信息，并通过适当的提问、复述和反馈确认理解的准确性。"@zh ;
+                                   rdfs:label "Listening Ability Behavior Indicator"@en ,
+                                              "倾听能力行为指标"@zh .
+
+
+###  http://example.org/talent-ontology#LogicalCoherence
+:LogicalCoherence rdf:type owl:Class ;
+                  rdfs:subClassOf :InformationOrganization ;
+                  rdfs:comment "能够按照合理的逻辑关系组织不同观点和信息，使表达内容之间衔接自然、推理过程清晰，形成连贯的论述。"@zh ;
+                  rdfs:label "Logical Coherence"@en ,
+                             "逻辑连贯"@zh .
+
+
+###  http://example.org/talent-ontology#LogicalOrganization
+
+
+
+###  http://example.org/talent-ontology#MaintainsAttention
+:MaintainsAttention rdf:type owl:Class ;
+                    rdfs:subClassOf :AttentiveListening ;
+                    rdfs:comment "在沟通过程中持续关注讲话者及其表达内容，减少无关活动和环境干扰，避免注意力转移。"@zh ;
+                    rdfs:label "Maintains Attention"@en ,
+                               "保持注意"@zh .
+
+
+###  http://example.org/talent-ontology#MaterialMotivation
+:MaterialMotivation rdf:type owl:Class ;
+                    rdfs:subClassOf :MotivationDimension ;
+                    rdfs:comment "个体因薪酬、奖金、福利及其他可量化经济回报而选择、投入或持续某项工作的驱动力。"@zh ;
+                    rdfs:label "Material Motivation"@en ,
+                               "物质动机"@zh .
+
+
+###  http://example.org/talent-ontology#MissionMotivation
+:MissionMotivation rdf:type owl:Class ;
+                   rdfs:subClassOf :MotivationDimension ;
+                   rdfs:comment "个体希望通过工作服务于具有意义的目标，为他人、社会或更广泛事业创造积极贡献的驱动力。"@zh ;
+                   rdfs:label "Mission Motivation"@en ,
+                              "使命动机"@zh .
+
+
+###  http://example.org/talent-ontology#MotivationDimension
+:MotivationDimension rdf:type owl:Class ;
+                     rdfs:subClassOf :TalentDimension ;
+                     rdfs:comment "驱动个体选择、启动、投入并持续某类工作活动的内在需要、目标和外部回报取向。"@zh ;
+                     rdfs:label "Motivation"@en ,
+                                "动机"@zh .
+
+
+###  http://example.org/talent-ontology#OpennessPersonality
+:OpennessPersonality rdf:type owl:Class ;
+                     rdfs:subClassOf :PersonalityDimension ;
+                     rdfs:comment "个体对新经验、新思想和复杂观念的兴趣与接纳倾向，通常体现为好奇、想象、审美敏感及对新观点的开放程度。"@zh ;
+                     rdfs:label "Openness to Experience"@en ,
+                                "开放性"@zh .
+
+
+###  http://example.org/talent-ontology#ParaphrasesKeyInformation
+:ParaphrasesKeyInformation rdf:type owl:Class ;
+                           rdfs:subClassOf :UnderstandingConfirmation ;
+                           rdfs:comment "使用自己的语言重新表达对方传达的核心信息，在保留原意的基础上确认信息理解。"@zh ;
+                           rdfs:label "Paraphrases Key Information"@en ,
+                                      "复述关键信息"@zh .
+
+
+###  http://example.org/talent-ontology#PerformanceManagementAbility
+:PerformanceManagementAbility rdf:type owl:Class ;
+                              rdfs:subClassOf :LeadershipAbility ;
+                              rdfs:comment "个体能够将团队目标转化为明确、可衡量的绩效目标和标准，持续跟踪工作进展，基于实际表现提供反馈，识别绩效差距并推动改进，以促进团队达成预期结果的能力。"@zh ;
+                              rdfs:label "Performance Management Ability"@en ,
+                                         "绩效管理能力"@zh .
+
+
+###  http://example.org/talent-ontology#Perseverance
+:Perseverance rdf:type owl:Class ;
+    rdfs:subClassOf :SelfManagement ;
+    rdfs:comment "个体在执行工作任务时，能够保持必要的努力和投入，面对困难、延迟或干扰时持续采取行动并推进任务，直至完成或基于实际情况作出合理调整的能力。"@zh ;
+    rdfs:label "Persistence Ability"@en ,
+               "坚持能力"@zh .
+
+
+###  http://example.org/talent-ontology#PersonalityDimension
+:PersonalityDimension rdf:type owl:Class ;
+                      rdfs:subClassOf :TalentDimension ;
+                      rdfs:comment "个体在思维、情绪和行为方面相对稳定、具有个体差异的倾向模式。"@zh ;
+                      rdfs:label "Personality"@en ,
+                                 "性格"@zh .
+
+
+###  http://example.org/talent-ontology#PersuasionAbility
+:PersuasionAbility rdf:type owl:Class ;
+                   rdfs:subClassOf :CommunicationAbility ;
+                   rdfs:comment "个体能够基于事实、逻辑和对方关切组织论据，影响他人的理解、态度或行动，并推动其考虑或接受某一方案的能力。"@zh ;
+                   rdfs:label "Persuasion Ability"@en ,
+                              "说服能力"@zh .
+
+
+###  http://example.org/talent-ontology#PowerMotivation
+:PowerMotivation rdf:type owl:Class ;
+                 rdfs:subClassOf :MotivationDimension ;
+                 rdfs:comment "个体希望对他人、决策、资源或事件产生影响，并获得相应影响力或控制力的驱动力。"@zh ;
+                 rdfs:label "Power Motivation"@en ,
+                            "权力动机"@zh .
+
+
+###  http://example.org/talent-ontology#PowerValue
+:PowerValue rdf:type owl:Class ;
+            rdfs:subClassOf :ValueDimension ;
+            rdfs:comment "重视社会地位、声望以及对他人或资源拥有影响、控制和支配的能力。"@zh ;
+            rdfs:label "Power"@en ,
+                       "权力"@zh .
+
+
+###  http://example.org/talent-ontology#PreciseWordChoice
+:PreciseWordChoice rdf:type owl:Class ;
+                   rdfs:subClassOf :ExpressionQuality ;
+                   rdfs:comment "能够根据表达内容选择含义准确、适当的词语和专业术语，避免模糊、歧义或不恰当的语言使用。"@zh ;
+                   rdfs:label "Precise Word Choice"@en ,
+                              "用词准确"@zh .
+
+
+###  http://example.org/talent-ontology#ProblemDefinitionAbility
+:ProblemDefinitionAbility rdf:type owl:Class ;
+                          rdfs:subClassOf :ProblemSolvingAbility ;
+                          rdfs:comment "个体能够区分问题表象与核心问题，收集和分析相关信息，明确问题范围、目标、约束条件及相关主体，形成清晰的问题界定的能力。"@zh ;
+                          rdfs:label "Problem Definition Ability"@en ,
+                                     "问题界定能力"@zh .
+
+
+###  http://example.org/talent-ontology#ProblemSolvingAbility
+:ProblemSolvingAbility rdf:type owl:Class ;
+                       rdfs:subClassOf :GeneralCompetencyDimension ;
+                       rdfs:comment "个体能够系统地界定问题、收集和分析相关信息、生成并比较备选方案、选择适宜方案、推动实施并评估效果，以解决实际问题的能力。"@zh ;
+                       rdfs:label "Problem-Solving Ability"@en ,
+                                  "问题解决能力"@zh .
+
+
+###  http://example.org/talent-ontology#ProfessionalCompetencyDimension
+:ProfessionalCompetencyDimension rdf:type owl:Class ;
+                                 rdfs:subClassOf :TalentDimension ;
+                                 rdfs:comment "个体运用特定职业或专业领域的知识与技能，完成岗位核心任务并达到相应质量标准的综合能力。"@zh ;
+                                 rdfs:label "Professional Competency"@en ,
+                                            "专业能力"@zh .
+
+
+###  http://example.org/talent-ontology#ProfessionalKnowledge
+:ProfessionalKnowledge rdf:type owl:Class ;
+                       rdfs:subClassOf :ProfessionalCompetencyDimension ;
+                       rdfs:comment "个体在特定专业领域掌握的事实、概念、原理、方法、规范和规则，能够用于理解工作内容、分析问题并作出专业判断。"@zh ;
+                       rdfs:label "Professional Knowledge"@en ,
+                                  "专业知识"@zh .
+
+
+###  http://example.org/talent-ontology#ProfessionalSkills
+:ProfessionalSkills rdf:type owl:Class ;
+                    rdfs:subClassOf :ProfessionalCompetencyDimension ;
+                    rdfs:comment "个体运用专业知识、工具和方法，完成特定工作操作、流程或任务并达到要求标准的熟练程度。"@zh ;
+                    rdfs:label "Professional Skills"@en ,
+                               "专业技能"@zh .
+
+
+###  http://example.org/talent-ontology#ProvidesListeningCues
+:ProvidesListeningCues rdf:type owl:Class ;
+                       rdfs:subClassOf :AttentiveListening ;
+                       rdfs:comment "适时使用简短的语言回应或适当的非语言信号，表明自己正在关注并跟进对方的表达。"@zh ;
+                       rdfs:label "Provides Listening Cues"@en ,
+                                  "给予倾听反馈"@zh .
+
+
+###  http://example.org/talent-ontology#RecognitionMotivation
+:RecognitionMotivation rdf:type owl:Class ;
+                       rdfs:subClassOf :MotivationDimension ;
+                       rdfs:comment "个体希望自己的贡献、能力或成就获得他人和组织的肯定、尊重及专业声誉的驱动力。"@zh ;
+                       rdfs:label "Recognition Motivation"@en ,
+                                  "认可动机"@zh .
+
+
+###  http://example.org/talent-ontology#Resilience
+:Resilience rdf:type owl:Class ;
+            rdfs:subClassOf :SoftSkillDimension ;
+            rdfs:comment "个体在压力、挫折或逆境中维持或恢复心理与工作功能，并在必要时调整应对方式、继续有效行动的能力。"@zh ;
+            rdfs:label "Psychological Resilience"@en ,
+                       "心理韧性"@zh .
+
+
+###  http://example.org/talent-ontology#ResponsibilityTaking
+:ResponsibilityTaking rdf:type owl:Class ;
+    rdfs:subClassOf :SelfManagement ;
+    rdfs:comment "个体能够主动承担自身职责，对接受或作出的工作承诺及工作结果负责，按照要求完成任务，并在出现差错、延误或风险时及时报告、跟进处理和采取补救措施的能力。"@zh ;
+    rdfs:label "Responsibility-Taking Ability"@en ,
+               "责任担当能力"@zh .
+
+
+###  http://example.org/talent-ontology#SecurityMotivation
+:SecurityMotivation rdf:type owl:Class ;
+                    rdfs:subClassOf :MotivationDimension ;
+                    rdfs:comment "个体希望获得稳定、可预期且风险可控的职业与生活条件，降低失业、收入中断或重大不确定性的驱动力。"@zh ;
+                    rdfs:label "Security Motivation"@en ,
+                               "安全动机"@zh .
+
+
+###  http://example.org/talent-ontology#SecurityValue
+:SecurityValue rdf:type owl:Class ;
+               rdfs:subClassOf :ValueDimension ;
+               rdfs:comment "重视个人、亲密关系和社会环境的安全、和谐与稳定。"@zh ;
+               rdfs:label "Security"@en ,
+                          "安全"@zh .
+
+
+###  http://example.org/talent-ontology#SelfControlAbility
+:SelfControlAbility rdf:type owl:Class ;
+    rdfs:subClassOf :SelfManagement ;
+    rdfs:comment "个体能够在工作过程中抵制无关干扰、控制冲动反应并延迟即时满足，使注意力和行为保持与当前任务及目标一致的能力。"@zh ;
+    rdfs:label "Self-Control Ability"@en ,
+               "自我控制能力"@zh .
+
+
+###  http://example.org/talent-ontology#SelfDirectionValue
+:SelfDirectionValue rdf:type owl:Class ;
+                    rdfs:subClassOf :ValueDimension ;
+                    rdfs:comment "重视独立思考和自主行动，珍视自己选择目标、形成观点、创造和探索的自由。"@zh ;
+                    rdfs:label "Self-Direction"@en ,
+                               "自主"@zh .
+
+
+###  http://example.org/talent-ontology#SelfManagement
+:SelfManagement rdf:type owl:Class ;
+    rdfs:subClassOf :SoftSkillDimension ;
+    rdfs:comment "个体能够自觉调节注意力和行为，持续投入并克服执行困难，设定和跟踪个人目标，规划、安排和推进工作任务，并对自身职责、承诺及工作结果负责，以有效完成工作要求的能力。"@zh ;
+    rdfs:label "Self-Management Ability"@en ,
+               "自我管理能力"@zh .
+
+
+###  http://example.org/talent-ontology#SetbackRecovery
+:SetbackRecovery rdf:type owl:Class ;
+                 rdfs:subClassOf :Resilience ;
+                 rdfs:comment "个体在经历失败、重大挫折或持续不利事件后，逐步恢复心理状态和工作功能，并重新投入目标活动的能力。"@zh ;
+                 rdfs:label "Adversity Recovery Ability"@en ,
+                            "逆境恢复能力"@zh .
+
+
+###  http://example.org/talent-ontology#SharedGoalAlignmentAbility
+:SharedGoalAlignmentAbility rdf:type owl:Class ;
+                            rdfs:subClassOf :CollaborationAbility ;
+                            rdfs:comment "个体能够理解团队共同目标及其优先级，将个人任务、决策和行动与团队目标保持一致，并在目标或任务发生变化时及时调整自身行动的能力。"@zh ;
+                            rdfs:label "Goal Alignment Ability"@en ,
+                                       "目标对齐能力"@zh .
+
+
+###  http://example.org/talent-ontology#SoftSkillDimension
+:SoftSkillDimension rdf:type owl:Class ;
+                    rdfs:subClassOf :TalentDimension ;
+                    rdfs:comment "个体在不同工作任务和人际情境中，运用学习、自我调节、情绪调节及适应等可迁移能力，有效完成任务并与他人互动的能力集合。"@zh ;
+                    rdfs:label "Soft Skills"@en ,
+                               "软性能力"@zh .
+
+
+###  http://example.org/talent-ontology#SolutionDecisionMakingAbility
+:SolutionDecisionMakingAbility rdf:type owl:Class ;
+                               rdfs:subClassOf :ProblemSolvingAbility ;
+                               rdfs:comment "个体能够依据问题目标、相关证据、成本、收益、风险和现实约束比较备选方案，权衡不同方案的利弊并选择适宜方案的能力。"@zh ;
+                               rdfs:label "Solution Decision-Making Ability"@en ,
+                                          "方案决策能力"@zh .
+
+
+###  http://example.org/talent-ontology#SolutionGenerationAbility
+:SolutionGenerationAbility rdf:type owl:Class ;
+                           rdfs:subClassOf :ProblemSolvingAbility ;
+                           rdfs:comment "个体能够基于问题分析和已有知识，提出多种可能的解决思路或行动选项，并通过拓展、组合或改进思路形成备选方案的能力。"@zh ;
+                           rdfs:label "Solution Generation Ability"@en ,
+                                      "方案生成能力"@zh .
+
+
+###  http://example.org/talent-ontology#SolutionImplementationAbility
+:SolutionImplementationAbility rdf:type owl:Class ;
+                               rdfs:subClassOf :ProblemSolvingAbility ;
+                               rdfs:comment "个体能够将选定方案转化为具体行动计划，明确责任、资源和时间安排，协调实施过程并处理执行障碍，推动方案落实的能力。"@zh ;
+                               rdfs:label "Solution Implementation Ability"@en ,
+                                          "方案实施能力"@zh .
+
+
+###  http://example.org/talent-ontology#SolutionValidationAbility
+:SolutionValidationAbility rdf:type owl:Class ;
+                           rdfs:subClassOf :ProblemSolvingAbility ;
+                           rdfs:comment "个体能够依据预先设定的目标和评价标准，对照方案实施前后的实际结果，判断方案有效性及问题解决程度，识别意外影响和遗留问题，并据此总结经验或调整方案的能力。"@zh ;
+                           rdfs:label "Effectiveness Evaluation Ability"@en ,
+                                      "效果评估能力"@zh .
+
+
+###  http://example.org/talent-ontology#StimulationValue
+:StimulationValue rdf:type owl:Class ;
+                  rdfs:subClassOf :ValueDimension ;
+                  rdfs:comment "重视生活中的新鲜感、变化、挑战和令人兴奋的体验。"@zh ;
+                  rdfs:label "Stimulation"@en ,
+                             "刺激"@zh .
+
+
+###  http://example.org/talent-ontology#StressCopingAbility
+:StressCopingAbility rdf:type owl:Class ;
+                     rdfs:subClassOf :Resilience ;
+                     rdfs:comment "个体在时间紧迫、任务负荷高或要求冲突等压力情境下，能够识别压力来源、调节反应并采取有效策略维持任务表现的能力。"@zh ;
+                     rdfs:label "Stress Coping Ability"@en ,
+                                "压力应对能力"@zh .
+
+
+###  http://example.org/talent-ontology#StructuredExpression
+:StructuredExpression rdf:type owl:Class ;
+                      rdfs:subClassOf :InformationOrganization ;
+                      rdfs:comment "能够按照清晰的层次或框架组织表达内容，使信息按照合理的顺序呈现，便于他人理解整体结构和内容之间的关系。"@zh ;
+                      rdfs:label "Structured Expression"@en ,
+                                 "结构化表达"@zh .
+
+
+###  http://example.org/talent-ontology#SummarizesMainPoints
+:SummarizesMainPoints rdf:type owl:Class ;
+                      rdfs:subClassOf :UnderstandingConfirmation ;
+                      rdfs:comment "将对方较长或分散的表达概括为主要观点、核心问题或关键要求，并向对方确认。"@zh ;
+                      rdfs:label "Summarizes Main Points"@en ,
+                                 "总结主要观点"@zh .
+
+
+###  http://example.org/talent-ontology#TalentDimension
+:TalentDimension rdf:type owl:Class ;
+                 rdfs:subClassOf owl:Thing ;
+                 rdfs:comment "用于结构化描述和评估个体与工作相关的知识、能力、动机、性格及价值观的总体框架，为人才识别、岗位匹配和后续证据推断提供统一概念结构。"@zh ;
+                 rdfs:label "Talent Assessment Dimension"@en ,
+                            "人才评估维度"@zh .
+
+
+###  http://example.org/talent-ontology#TaskCoordinationAbility
+:TaskCoordinationAbility rdf:type owl:Class ;
+                         rdfs:subClassOf :CollaborationAbility ;
+                         rdfs:comment "个体能够明确团队成员之间的任务分工和工作接口，识别任务依赖关系，协调工作顺序、时间安排和资源衔接，并根据任务变化及时调整协作安排的能力。"@zh ;
+                         rdfs:label "Task Coordination Ability"@en ,
+                                    "任务协调能力"@zh .
+
+
+###  http://example.org/talent-ontology#TaskManagementAbility
+:TaskManagementAbility rdf:type owl:Class ;
+    rdfs:subClassOf :SelfManagement ;
+    rdfs:comment "个体能够将工作要求组织为具体任务，规划任务步骤和安排，依据重要性、紧急程度及完成期限确定优先级，合理估算和分配时间，并持续跟踪任务进度、及时调整安排，以有序完成工作任务的能力。"@zh ;
+    rdfs:label "Task Management Ability"@en ,
+               "任务管理能力"@zh .
+
+
+###  http://example.org/talent-ontology#TeamConflictManagementAbility
+:TeamConflictManagementAbility rdf:type owl:Class ;
+                               rdfs:subClassOf :CollaborationAbility ;
+                               rdfs:comment "个体能够识别团队任务分歧或人际冲突，澄清事实和不同立场，开展建设性协商，推动形成可执行的解决方案并跟进处理结果的能力。"@zh ;
+                               rdfs:label "Conflict Resolution Ability"@en ,
+                                          "冲突处理能力"@zh .
+
+
+###  http://example.org/talent-ontology#TeamMotivationAbility
+:TeamMotivationAbility rdf:type owl:Class ;
+                       rdfs:subClassOf :LeadershipAbility ;
+                       rdfs:comment "个体能够识别成员的需求和激励因素，采用适当方式激发工作意愿，及时认可成员贡献并营造积极支持的团队氛围，增强成员对共同任务的投入和团队凝聚力的能力。"@zh ;
+                       rdfs:label "Team Motivation Ability"@en ,
+                                  "团队激励能力"@zh .
+
+
+###  http://example.org/talent-ontology#TraditionValue
+:TraditionValue rdf:type owl:Class ;
+                rdfs:subClassOf :ValueDimension ;
+                rdfs:comment "重视并尊重自身文化、家庭或宗教传统所传承的习俗、观念和实践。"@zh ;
+                rdfs:label "Tradition"@en ,
+                           "传统"@zh .
+
+
+###  http://example.org/talent-ontology#UncertaintyCopingAbility
+:UncertaintyCopingAbility rdf:type owl:Class ;
+    rdfs:subClassOf :Adaptability ;
+    rdfs:comment "在信息不完整、情况模糊或结果难以预测时，能够识别关键未知因素，基于现有信息作出审慎判断，采取适当且可调整的行动，并随新信息和情境变化动态修正应对方式的能力。"@zh ;
+    rdfs:label "Uncertainty Coping Ability"@en ,
+               "不确定性应对能力"@zh .
+
+
+###  http://example.org/talent-ontology#UnderstandingConfirmation
+:UnderstandingConfirmation rdf:type owl:Class ;
+                           rdfs:subClassOf :ListeningAbilityBehaviorIndicator ;
+                           rdfs:comment "通过复述、核对和概括对方表达的内容，检查自己是否准确理解其主要信息和观点。"@zh ;
+                           rdfs:label "Understanding Confirmation"@en ,
+                                      "理解确认"@zh .
+
+
+###  http://example.org/talent-ontology#UniversalismValue
+:UniversalismValue rdf:type owl:Class ;
+                   rdfs:subClassOf :ValueDimension ;
+                   rdfs:comment "重视理解、接纳和保护所有人的福祉，强调公平、平等、宽容以及自然环境的保护。"@zh ;
+                   rdfs:label "Universalism"@en ,
+                              "普遍关怀"@zh .
+
+
+###  http://example.org/talent-ontology#ValueDimension
+:ValueDimension rdf:type owl:Class ;
+                rdfs:subClassOf :TalentDimension ;
+                rdfs:comment "个体认为重要且值得追求的跨情境目标与原则；这些目标按重要性排序，并作为评价事物、选择行动和处理冲突的指导标准。"@zh ;
+                rdfs:label "Values"@en ,
+                           "价值观"@zh .
+
+
+
+###  http://example.org/talent-ontology#PersuasionAbilityBehaviorIndicator
+:PersuasionAbilityBehaviorIndicator rdf:type owl:Class ;
+                                    rdfs:subClassOf :CommunicationBehaviorIndicator ;
+                                    rdfs:comment "用于组织和描述个体在工作沟通中通过理性论证、价值诉求和征询参与等方式影响他人对请求、建议或方案的理解、支持与承诺时所表现出的可观察行为指标。"@zh ;
+                                    rdfs:label "Persuasion Ability Behavior Indicator"@en ,
+                                               "说服能力行为指标"@zh .
+
+
+###  http://example.org/talent-ontology#RationalPersuasion
+:RationalPersuasion rdf:type owl:Class ;
+                    rdfs:subClassOf :PersuasionAbilityBehaviorIndicator ;
+                    rdfs:comment "能够运用逻辑论据和事实证据，说明某项请求或方案的可行性，以及其与重要工作目标之间的关联，从而争取他人的理解和支持。"@zh ;
+                    rdfs:label "Rational Persuasion"@en ,
+                               "理性论证"@zh .
+
+
+###  http://example.org/talent-ontology#InspirationalAppeal
+:InspirationalAppeal rdf:type owl:Class ;
+                     rdfs:subClassOf :PersuasionAbilityBehaviorIndicator ;
+                     rdfs:comment "能够将请求或方案与他人的价值观和理想联系起来，或激发其积极情绪，以争取其对请求或方案的认同、投入与承诺。"@zh ;
+                     rdfs:label "Inspirational Appeal"@en ,
+                                "激励诉求"@zh .
+
+
+###  http://example.org/talent-ontology#Consultation
+:Consultation rdf:type owl:Class ;
+              rdfs:subClassOf :PersuasionAbilityBehaviorIndicator ;
+              rdfs:comment "在争取他人支持某项活动、改变或方案时，邀请对方提出改进建议或参与计划制定，并考虑其关切和意见。"@zh ;
+              rdfs:label "Consultation"@en ,
+                         "征询参与"@zh .
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :ClarityOfIdeas
+                :ConciseExpression
+                :PreciseWordChoice
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :ExpressionQuality
+                :InformationOrganization
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :InformationCompleteness
+                :InformationSummarization
+                :KeyPointEmphasis
+                :StructuredExpression
+              )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
+
+
+#################################################################
+#    General competency behavior indicators: leadership, collaboration, problem solving
+#################################################################
+
+###  http://example.org/talent-ontology#LeadershipAbilityBehaviorIndicator
+:LeadershipAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :GeneralCompetenceBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在方向引领、团队赋能、团队激励和绩效管理过程中表现出的可观察行为指标。"@zh ;
+    rdfs:label "Leadership Ability Behavior Indicator"@en ,
+               "领导能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#DirectionSettingAbilityBehaviorIndicator
+:DirectionSettingAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :LeadershipAbilityBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在识别发展趋势与机会、明确团队方向、阐明方向意义及对齐工作重点方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Direction Setting Ability Behavior Indicator"@en ,
+               "方向引领能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#IdentifiesTrendsAndOpportunities
+:IdentifiesTrendsAndOpportunities rdf:type owl:Class ;
+    rdfs:subClassOf :DirectionSettingAbilityBehaviorIndicator ;
+    rdfs:comment "主动关注行业、市场及组织内部变化，识别影响团队发展的重要趋势、机会和潜在风险。"@zh ;
+    rdfs:label "Identifies Trends and Opportunities"@en ,
+               "识别趋势与机会"@zh .
+
+###  http://example.org/talent-ontology#ClarifiesTeamDirection
+:ClarifiesTeamDirection rdf:type owl:Class ;
+    rdfs:subClassOf :DirectionSettingAbilityBehaviorIndicator ;
+    rdfs:comment "结合组织战略和实际情况，明确团队中长期发展方向及关键目标。"@zh ;
+    rdfs:label "Clarifies Team Direction"@en ,
+               "明确团队方向"@zh .
+
+###  http://example.org/talent-ontology#ExplainsDirectionalSignificance
+:ExplainsDirectionalSignificance rdf:type owl:Class ;
+    rdfs:subClassOf :DirectionSettingAbilityBehaviorIndicator ;
+    rdfs:comment "向团队成员解释发展方向和目标的背景、价值及其与组织战略的关系，使成员理解共同追求的意义。"@zh ;
+    rdfs:label "Explains Directional Significance"@en ,
+               "阐明方向意义"@zh .
+
+###  http://example.org/talent-ontology#AlignsWorkPriorities
+:AlignsWorkPriorities rdf:type owl:Class ;
+    rdfs:subClassOf :DirectionSettingAbilityBehaviorIndicator ;
+    rdfs:comment "将组织发展方向转化为团队工作重点和阶段性优先事项，确保团队行动与整体方向保持一致。"@zh ;
+    rdfs:label "Aligns Work Priorities"@en ,
+               "对齐工作重点"@zh .
+
+###  http://example.org/talent-ontology#TeamEmpowermentAbilityBehaviorIndicator
+:TeamEmpowermentAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :LeadershipAbilityBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在合理分配任务、授予决策权限、提供资源支持及促进成员成长方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Team Empowerment Ability Behavior Indicator"@en ,
+               "团队赋能能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#AllocatesTasksAppropriately
+:AllocatesTasksAppropriately rdf:type owl:Class ;
+    rdfs:subClassOf :TeamEmpowermentAbilityBehaviorIndicator ;
+    rdfs:comment "根据成员的能力、经验和工作负荷，结合任务要求合理分配工作任务。"@zh ;
+    rdfs:label "Allocates Tasks Appropriately"@en ,
+               "合理分配任务"@zh .
+
+###  http://example.org/talent-ontology#GrantsDecisionMakingAuthority
+:GrantsDecisionMakingAuthority rdf:type owl:Class ;
+    rdfs:subClassOf :TeamEmpowermentAbilityBehaviorIndicator ;
+    rdfs:comment "根据任务责任和成员胜任程度，授予相应决策权限，支持成员在职责范围内自主处理问题。"@zh ;
+    rdfs:label "Grants Decision-Making Authority"@en ,
+               "授予决策权限"@zh .
+
+###  http://example.org/talent-ontology#ProvidesResourceSupport
+:ProvidesResourceSupport rdf:type owl:Class ;
+    rdfs:subClassOf :TeamEmpowermentAbilityBehaviorIndicator ;
+    rdfs:comment "为成员完成工作提供必要的信息、工具和资源，并协调解决影响任务开展的障碍。"@zh ;
+    rdfs:label "Provides Resource Support"@en ,
+               "提供资源支持"@zh .
+
+###  http://example.org/talent-ontology#FostersMemberGrowth
+:FostersMemberGrowth rdf:type owl:Class ;
+    rdfs:subClassOf :TeamEmpowermentAbilityBehaviorIndicator ;
+    rdfs:comment "通过工作辅导、经验分享、发展性反馈和挑战性任务，帮助成员提升知识、技能和工作能力。"@zh ;
+    rdfs:label "Fosters Member Growth"@en ,
+               "促进成员成长"@zh .
+
+###  http://example.org/talent-ontology#TeamMotivationAbilityBehaviorIndicator
+:TeamMotivationAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :LeadershipAbilityBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在识别成员激励需求、激发工作意愿、认可成员贡献及营造积极团队氛围方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Team Motivation Ability Behavior Indicator"@en ,
+               "团队激励能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#IdentifiesMotivationalNeeds
+:IdentifiesMotivationalNeeds rdf:type owl:Class ;
+    rdfs:subClassOf :TeamMotivationAbilityBehaviorIndicator ;
+    rdfs:comment "主动了解成员的工作需求、兴趣和主要激励因素，识别影响其工作积极性的因素。"@zh ;
+    rdfs:label "Identifies Motivational Needs"@en ,
+               "识别激励需求"@zh .
+
+###  http://example.org/talent-ontology#InspiresWorkMotivation
+:InspiresWorkMotivation rdf:type owl:Class ;
+    rdfs:subClassOf :TeamMotivationAbilityBehaviorIndicator ;
+    rdfs:comment "将工作任务与成员重视的价值和目标联系起来，鼓励成员积极投入并主动承担具有挑战性的任务。"@zh ;
+    rdfs:label "Inspires Work Motivation"@en ,
+               "激发工作意愿"@zh .
+
+###  http://example.org/talent-ontology#RecognizesMemberContributions
+:RecognizesMemberContributions rdf:type owl:Class ;
+    rdfs:subClassOf :TeamMotivationAbilityBehaviorIndicator ;
+    rdfs:comment "对成员的工作成果、积极表现和突出贡献给予及时、具体的认可和肯定。"@zh ;
+    rdfs:label "Recognizes Member Contributions"@en ,
+               "认可成员贡献"@zh .
+
+###  http://example.org/talent-ontology#FostersPositiveTeamClimate
+:FostersPositiveTeamClimate rdf:type owl:Class ;
+    rdfs:subClassOf :TeamMotivationAbilityBehaviorIndicator ;
+    rdfs:comment "营造相互尊重、信任和支持的团队环境，增强成员的归属感和团队凝聚力。"@zh ;
+    rdfs:label "Fosters a Positive Team Climate"@en ,
+               "营造积极氛围"@zh .
+
+###  http://example.org/talent-ontology#PerformanceManagementAbilityBehaviorIndicator
+:PerformanceManagementAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :LeadershipAbilityBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在设定绩效目标与标准、跟踪绩效进展、提供绩效反馈及推动绩效改进方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Performance Management Ability Behavior Indicator"@en ,
+               "绩效管理能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#SetsPerformanceGoalsAndStandards
+:SetsPerformanceGoalsAndStandards rdf:type owl:Class ;
+    rdfs:subClassOf :PerformanceManagementAbilityBehaviorIndicator ;
+    rdfs:comment "将团队目标转化为清晰、可衡量的绩效目标，明确工作质量、完成时限和结果要求。"@zh ;
+    rdfs:label "Sets Performance Goals and Standards"@en ,
+               "设定绩效目标与标准"@zh .
+
+###  http://example.org/talent-ontology#TracksPerformanceProgress
+:TracksPerformanceProgress rdf:type owl:Class ;
+    rdfs:subClassOf :PerformanceManagementAbilityBehaviorIndicator ;
+    rdfs:comment "定期检查任务进度和实际绩效表现，对照目标和标准识别偏差及潜在问题。"@zh ;
+    rdfs:label "Tracks Performance Progress"@en ,
+               "跟踪绩效进展"@zh .
+
+###  http://example.org/talent-ontology#ProvidesPerformanceFeedback
+:ProvidesPerformanceFeedback rdf:type owl:Class ;
+    rdfs:subClassOf :PerformanceManagementAbilityBehaviorIndicator ;
+    rdfs:comment "基于实际工作表现和具体事实，及时向成员反馈工作成果、绩效差距及需要改进的问题。"@zh ;
+    rdfs:label "Provides Performance Feedback"@en ,
+               "提供绩效反馈"@zh .
+
+###  http://example.org/talent-ontology#DrivesPerformanceImprovement
+:DrivesPerformanceImprovement rdf:type owl:Class ;
+    rdfs:subClassOf :PerformanceManagementAbilityBehaviorIndicator ;
+    rdfs:comment "分析绩效未达预期的原因，制定改进措施，明确责任和时间要求，并持续跟踪改善结果。"@zh ;
+    rdfs:label "Drives Performance Improvement"@en ,
+               "推动绩效改进"@zh .
+
+###  http://example.org/talent-ontology#CollaborationAbilityBehaviorIndicator
+:CollaborationAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :GeneralCompetenceBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在团队协作中通过互助支持、任务协调、目标对齐和冲突处理实现共同任务目标时表现出的可观察行为指标。"@zh ;
+    rdfs:label "Collaboration Ability Behavior Indicator"@en ,
+               "团队协作能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#CooperativeSupportAbilityBehaviorIndicator
+:CooperativeSupportAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :CollaborationAbilityBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在团队共同任务中分享信息、主动提供或寻求帮助以及履行协作承诺方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Mutual Support Ability Behavior Indicator"@en ,
+               "互助支持能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#SharesInformation
+:SharesInformation rdf:type owl:Class ;
+    rdfs:subClassOf :CooperativeSupportAbilityBehaviorIndicator ;
+    rdfs:comment "主动向团队成员分享完成共同任务所需的信息、知识和经验，及时同步影响他人工作的相关信息。"@zh ;
+    rdfs:label "Shares Information"@en ,
+               "信息分享"@zh .
+
+###  http://example.org/talent-ontology#OffersMutualAssistance
+:OffersMutualAssistance rdf:type owl:Class ;
+    rdfs:subClassOf :CooperativeSupportAbilityBehaviorIndicator ;
+    rdfs:comment "关注团队成员的工作需要，在他人遇到困难时主动提供帮助，也能在需要时及时寻求他人支持。"@zh ;
+    rdfs:label "Offers Mutual Assistance"@en ,
+               "主动互助"@zh .
+
+###  http://example.org/talent-ontology#FulfillsCollaborationCommitments
+:FulfillsCollaborationCommitments rdf:type owl:Class ;
+    rdfs:subClassOf :CooperativeSupportAbilityBehaviorIndicator ;
+    rdfs:comment "按约定完成自己承担的工作，主动承担应尽责任，并及时告知可能影响团队协作的风险。"@zh ;
+    rdfs:label "Fulfills Collaboration Commitments"@en ,
+               "履行协作承诺"@zh .
+
+###  http://example.org/talent-ontology#TaskCoordinationAbilityBehaviorIndicator
+:TaskCoordinationAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :CollaborationAbilityBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在明确成员分工与工作接口、协调任务依赖关系及调整协作安排方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Task Coordination Ability Behavior Indicator"@en ,
+               "任务协调能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#ClarifiesRolesAndInterfaces
+:ClarifiesRolesAndInterfaces rdf:type owl:Class ;
+    rdfs:subClassOf :TaskCoordinationAbilityBehaviorIndicator ;
+    rdfs:comment "主动与团队成员明确任务分工、职责边界及工作交接要求，减少职责遗漏和重复。"@zh ;
+    rdfs:label "Clarifies Roles and Interfaces"@en ,
+               "明确分工与接口"@zh .
+
+###  http://example.org/talent-ontology#CoordinatesTaskDependencies
+:CoordinatesTaskDependencies rdf:type owl:Class ;
+    rdfs:subClassOf :TaskCoordinationAbilityBehaviorIndicator ;
+    rdfs:comment "识别不同任务之间的依赖关系，协调工作顺序、时间安排和资源衔接。"@zh ;
+    rdfs:label "Coordinates Task Dependencies"@en ,
+               "协调任务依赖"@zh .
+
+###  http://example.org/talent-ontology#AdjustsCollaborationArrangements
+:AdjustsCollaborationArrangements rdf:type owl:Class ;
+    rdfs:subClassOf :TaskCoordinationAbilityBehaviorIndicator ;
+    rdfs:comment "当任务进度、工作优先级或资源条件发生变化时，及时与相关成员协调并调整工作安排。"@zh ;
+    rdfs:label "Adjusts Collaboration Arrangements"@en ,
+               "调整协作安排"@zh .
+
+###  http://example.org/talent-ontology#SharedGoalAlignmentAbilityBehaviorIndicator
+:SharedGoalAlignmentAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :CollaborationAbilityBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在理解团队共同目标、使个人行动与团队目标保持一致以及维护团队共同承诺方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Goal Alignment Ability Behavior Indicator"@en ,
+               "目标对齐能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#UnderstandsSharedGoals
+:UnderstandsSharedGoals rdf:type owl:Class ;
+    rdfs:subClassOf :SharedGoalAlignmentAbilityBehaviorIndicator ;
+    rdfs:comment "准确理解团队共同目标、工作重点和优先级，在目标不明确时主动寻求确认。"@zh ;
+    rdfs:label "Understands Shared Goals"@en ,
+               "理解共同目标"@zh .
+
+###  http://example.org/talent-ontology#AlignsIndividualActions
+:AlignsIndividualActions rdf:type owl:Class ;
+    rdfs:subClassOf :SharedGoalAlignmentAbilityBehaviorIndicator ;
+    rdfs:comment "在安排工作和作出决策时考虑团队整体目标，确保个人任务和行动服务于共同目标。"@zh ;
+    rdfs:label "Aligns Individual Actions"@en ,
+               "对齐个人行动"@zh .
+
+###  http://example.org/talent-ontology#UpholdsTeamCommitments
+:UpholdsTeamCommitments rdf:type owl:Class ;
+    rdfs:subClassOf :SharedGoalAlignmentAbilityBehaviorIndicator ;
+    rdfs:comment "尊重并支持团队共同形成的决策，在个人偏好与团队整体利益发生冲突时，愿意作出合理调整。"@zh ;
+    rdfs:label "Upholds Team Commitments"@en ,
+               "维护团队承诺"@zh .
+
+###  http://example.org/talent-ontology#TeamConflictManagementAbilityBehaviorIndicator
+:TeamConflictManagementAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :CollaborationAbilityBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在识别团队协作分歧、开展建设性协商以及推动冲突解决方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Conflict Resolution Ability Behavior Indicator"@en ,
+               "冲突处理能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#IdentifiesAndClarifiesDifferences
+:IdentifiesAndClarifiesDifferences rdf:type owl:Class ;
+    rdfs:subClassOf :TeamConflictManagementAbilityBehaviorIndicator ;
+    rdfs:comment "及时发现团队成员之间的意见分歧或关系冲突，了解相关事实、立场和利益诉求。"@zh ;
+    rdfs:label "Identifies and Clarifies Differences"@en ,
+               "识别并澄清分歧"@zh .
+
+###  http://example.org/talent-ontology#EngagesInConstructiveNegotiation
+:EngagesInConstructiveNegotiation rdf:type owl:Class ;
+    rdfs:subClassOf :TeamConflictManagementAbilityBehaviorIndicator ;
+    rdfs:comment "尊重不同观点，围绕问题本身开展讨论，促进成员交换意见、寻找共同点并协商解决方案。"@zh ;
+    rdfs:label "Engages in Constructive Negotiation"@en ,
+               "开展建设性协商"@zh .
+
+###  http://example.org/talent-ontology#FacilitatesConflictResolution
+:FacilitatesConflictResolution rdf:type owl:Class ;
+    rdfs:subClassOf :TeamConflictManagementAbilityBehaviorIndicator ;
+    rdfs:comment "推动相关成员就解决方案、行动措施和责任分工达成一致，并跟进处理结果。"@zh ;
+    rdfs:label "Facilitates Conflict Resolution"@en ,
+               "推动冲突解决"@zh .
+
+###  http://example.org/talent-ontology#ProblemSolvingAbilityBehaviorIndicator
+:ProblemSolvingAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :GeneralCompetenceBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在界定问题、生成和选择解决方案、推动方案实施及评估解决效果过程中表现出的可观察行为指标。"@zh ;
+    rdfs:label "Problem-Solving Ability Behavior Indicator"@en ,
+               "问题解决能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#ProblemDefinitionAbilityBehaviorIndicator
+:ProblemDefinitionAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :ProblemSolvingAbilityBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在识别核心问题、收集分析信息及明确问题边界方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Problem Definition Ability Behavior Indicator"@en ,
+               "问题界定能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#IdentifiesCoreProblem
+:IdentifiesCoreProblem rdf:type owl:Class ;
+    rdfs:subClassOf :ProblemDefinitionAbilityBehaviorIndicator ;
+    rdfs:comment "能够区分问题表象与实质问题，避免仅针对表面现象采取措施，准确描述需要解决的核心问题。"@zh ;
+    rdfs:label "Identifies the Core Problem"@en ,
+               "识别核心问题"@zh .
+
+###  http://example.org/talent-ontology#CollectsAndAnalyzesInformation
+:CollectsAndAnalyzesInformation rdf:type owl:Class ;
+    rdfs:subClassOf :ProblemDefinitionAbilityBehaviorIndicator ;
+    rdfs:comment "主动收集与问题相关的信息和证据，判断信息的准确性和相关性，分析问题产生的原因及影响因素。"@zh ;
+    rdfs:label "Collects and Analyzes Information"@en ,
+               "收集分析信息"@zh .
+
+###  http://example.org/talent-ontology#ClarifiesProblemBoundaries
+:ClarifiesProblemBoundaries rdf:type owl:Class ;
+    rdfs:subClassOf :ProblemDefinitionAbilityBehaviorIndicator ;
+    rdfs:comment "明确问题涉及的范围、相关主体、预期目标及约束条件，形成清晰具体的问题界定。"@zh ;
+    rdfs:label "Clarifies Problem Boundaries"@en ,
+               "明确问题边界"@zh .
+
+###  http://example.org/talent-ontology#SolutionGenerationAbilityBehaviorIndicator
+:SolutionGenerationAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :ProblemSolvingAbilityBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在提出多种解决方案及拓展解决思路方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Solution Generation Ability Behavior Indicator"@en ,
+               "方案生成能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#ProposesMultipleSolutions
+:ProposesMultipleSolutions rdf:type owl:Class ;
+    rdfs:subClassOf :SolutionGenerationAbilityBehaviorIndicator ;
+    rdfs:comment "不局限于最先想到的解决办法，能够围绕问题提出多个不同的解决思路和备选方案。"@zh ;
+    rdfs:label "Proposes Multiple Solutions"@en ,
+               "提出多种方案"@zh .
+
+###  http://example.org/talent-ontology#ExpandsSolutionApproaches
+:ExpandsSolutionApproaches rdf:type owl:Class ;
+    rdfs:subClassOf :SolutionGenerationAbilityBehaviorIndicator ;
+    rdfs:comment "能够借鉴已有经验、相关知识和不同领域的方法，对现有思路进行组合、改进或创新，探索新的解决途径。"@zh ;
+    rdfs:label "Expands Solution Approaches"@en ,
+               "拓展解决思路"@zh .
+
+###  http://example.org/talent-ontology#SolutionDecisionMakingAbilityBehaviorIndicator
+:SolutionDecisionMakingAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :ProblemSolvingAbilityBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在比较评估备选方案及选择适宜解决方案方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Solution Decision-Making Ability Behavior Indicator"@en ,
+               "方案决策能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#ComparesAndEvaluatesOptions
+:ComparesAndEvaluatesOptions rdf:type owl:Class ;
+    rdfs:subClassOf :SolutionDecisionMakingAbilityBehaviorIndicator ;
+    rdfs:comment "根据问题目标和实际条件，从有效性、可行性、成本、时间、风险及潜在影响等方面比较不同方案。"@zh ;
+    rdfs:label "Compares and Evaluates Options"@en ,
+               "比较评估方案"@zh .
+
+###  http://example.org/talent-ontology#SelectsAppropriateSolution
+:SelectsAppropriateSolution rdf:type owl:Class ;
+    rdfs:subClassOf :SolutionDecisionMakingAbilityBehaviorIndicator ;
+    rdfs:comment "综合评价结果和实际约束，权衡不同方案的利弊，选择适宜的解决方案，并能够说明决策依据。"@zh ;
+    rdfs:label "Selects an Appropriate Solution"@en ,
+               "选择适宜方案"@zh .
+
+###  http://example.org/talent-ontology#SolutionImplementationAbilityBehaviorIndicator
+:SolutionImplementationAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :ProblemSolvingAbilityBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在制定方案实施计划及推动方案执行方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Solution Implementation Ability Behavior Indicator"@en ,
+               "方案实施能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#DevelopsImplementationPlan
+:DevelopsImplementationPlan rdf:type owl:Class ;
+    rdfs:subClassOf :SolutionImplementationAbilityBehaviorIndicator ;
+    rdfs:comment "将选定方案分解为具体行动步骤，明确任务安排、责任分工、所需资源和完成时限。"@zh ;
+    rdfs:label "Develops an Implementation Plan"@en ,
+               "制定实施计划"@zh .
+
+###  http://example.org/talent-ontology#DrivesSolutionExecution
+:DrivesSolutionExecution rdf:type owl:Class ;
+    rdfs:subClassOf :SolutionImplementationAbilityBehaviorIndicator ;
+    rdfs:comment "按照实施计划采取行动，协调必要资源，及时处理实施过程中出现的障碍和问题，确保方案得到落实。"@zh ;
+    rdfs:label "Drives Solution Execution"@en ,
+               "推动方案执行"@zh .
+
+###  http://example.org/talent-ontology#SolutionValidationAbilityBehaviorIndicator
+:SolutionValidationAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :ProblemSolvingAbilityBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在评估解决效果及总结改进经验方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Effectiveness Evaluation Ability Behavior Indicator"@en ,
+               "效果评估能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#EvaluatesSolutionEffectiveness
+:EvaluatesSolutionEffectiveness rdf:type owl:Class ;
+    rdfs:subClassOf :SolutionValidationAbilityBehaviorIndicator ;
+    rdfs:comment "根据预先设定的目标和评价标准，比较方案实施前后的实际情况，判断方案是否有效以及问题是否得到解决。"@zh ;
+    rdfs:label "Evaluates Solution Effectiveness"@en ,
+               "评估解决效果"@zh .
+
+###  http://example.org/talent-ontology#SummarizesLessonsForImprovement
+:SummarizesLessonsForImprovement rdf:type owl:Class ;
+    rdfs:subClassOf :SolutionValidationAbilityBehaviorIndicator ;
+    rdfs:comment "识别方案实施产生的意外影响、遗留问题和不足，总结经验，并根据评估结果调整或优化解决方案。"@zh ;
+    rdfs:label "Summarizes Lessons for Improvement"@en ,
+               "总结改进经验"@zh .
+#################################################################
+#    Soft skill behavior indicators: learning ability and resilience
+#################################################################
+
+###  http://example.org/talent-ontology#SoftSkillBehaviorIndicator
+:SoftSkillBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :BehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在学习、心理韧性、适应及自我管理等软性能力领域表现出的可观察行为指标。"@zh ;
+    rdfs:label "Soft Skill Behavior Indicator"@en ,
+               "软性能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#LearningAbilityBehaviorIndicator
+:LearningAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :SoftSkillBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在主动获取知识、理解知识、迁移应用知识及反思改进学习过程方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Learning Ability Behavior Indicator"@en ,
+               "学习能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#ResilienceBehaviorIndicator
+:ResilienceBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :SoftSkillBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在应对压力、从逆境中恢复及调节情绪反应方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Resilience Behavior Indicator"@en ,
+               "心理韧性行为指标"@zh .
+
+###  http://example.org/talent-ontology#ActiveLearningAbilityBehaviorIndicator
+:ActiveLearningAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :LearningAbilityBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在识别学习需求、寻找学习资源及主动发起自主学习方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Active Learning Ability Behavior Indicator"@en ,
+               "主动学习能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#KnowledgeComprehensionAbilityBehaviorIndicator
+:KnowledgeComprehensionAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :LearningAbilityBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在理解知识核心内容、梳理知识关系及理解知识适用条件方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Knowledge Comprehension Ability Behavior Indicator"@en ,
+               "知识理解能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#KnowledgeTransferAbilityBehaviorIndicator
+:KnowledgeTransferAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :LearningAbilityBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在识别可迁移知识、应用已有知识及灵活调整知识应用方式方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Knowledge Transfer Ability Behavior Indicator"@en ,
+               "知识迁移能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#LearningReflectionAbilityBehaviorIndicator
+:LearningReflectionAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :LearningAbilityBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在评价学习效果、识别学习不足及调整学习方法方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Learning Reflection Ability Behavior Indicator"@en ,
+               "学习反思能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#StressCopingAbilityBehaviorIndicator
+:StressCopingAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :ResilienceBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在识别压力来源、采取积极应对策略及寻求支持资源方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Stress Coping Ability Behavior Indicator"@en ,
+               "压力应对能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#AdversityRecoveryAbilityBehaviorIndicator
+:AdversityRecoveryAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :ResilienceBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在正视挫折、恢复行动状态及总结挫折经验方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Adversity Recovery Ability Behavior Indicator"@en ,
+               "逆境恢复能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#EmotionalRegulationAbilityBehaviorIndicator
+:EmotionalRegulationAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :ResilienceBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在觉察情绪变化、调节情绪反应及保持适当情绪表达方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Emotion Regulation Ability Behavior Indicator"@en ,
+               "情绪调节能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#IdentifiesLearningNeeds
+:IdentifiesLearningNeeds rdf:type owl:Class ;
+    rdfs:subClassOf :ActiveLearningAbilityBehaviorIndicator ;
+    rdfs:comment "结合工作要求和自身能力状况，主动发现知识与技能方面的不足，明确需要学习和提升的内容。"@zh ;
+    rdfs:label "Identifies Learning Needs"@en ,
+               "识别学习需求"@zh .
+
+###  http://example.org/talent-ontology#FindsLearningResources
+:FindsLearningResources rdf:type owl:Class ;
+    rdfs:subClassOf :ActiveLearningAbilityBehaviorIndicator ;
+    rdfs:comment "围绕学习需求，主动寻找并选择适合的学习资源，如书籍、课程、资料、专业人士或实践机会。"@zh ;
+    rdfs:label "Finds Learning Resources"@en ,
+               "寻找学习资源"@zh .
+
+###  http://example.org/talent-ontology#InitiatesSelfDirectedLearning
+:InitiatesSelfDirectedLearning rdf:type owl:Class ;
+    rdfs:subClassOf :ActiveLearningAbilityBehaviorIndicator ;
+    rdfs:comment "根据学习需求主动设定学习目标，选择适当的学习方式并开展学习活动，不完全依赖外部安排或指令。"@zh ;
+    rdfs:label "Initiates Self-Directed Learning"@en ,
+               "发起自主学习"@zh .
+
+###  http://example.org/talent-ontology#UnderstandsCoreContent
+:UnderstandsCoreContent rdf:type owl:Class ;
+    rdfs:subClassOf :KnowledgeComprehensionAbilityBehaviorIndicator ;
+    rdfs:comment "准确把握新知识的核心概念、关键内容和基本原理，并能够使用自己的语言进行解释。"@zh ;
+    rdfs:label "Understands Core Content"@en ,
+               "理解核心内容"@zh .
+
+###  http://example.org/talent-ontology#OrganizesKnowledgeRelationships
+:OrganizesKnowledgeRelationships rdf:type owl:Class ;
+    rdfs:subClassOf :KnowledgeComprehensionAbilityBehaviorIndicator ;
+    rdfs:comment "识别和归纳不同知识点之间的逻辑关系、因果关系及内在联系，将分散的信息组织成有条理的知识结构。"@zh ;
+    rdfs:label "Organizes Knowledge Relationships"@en ,
+               "梳理知识关系"@zh .
+
+###  http://example.org/talent-ontology#UnderstandsApplicabilityConditions
+:UnderstandsApplicabilityConditions rdf:type owl:Class ;
+    rdfs:subClassOf :KnowledgeComprehensionAbilityBehaviorIndicator ;
+    rdfs:comment "理解知识背后的基本原理、适用范围和使用条件，识别不同情境下知识应用的限制。"@zh ;
+    rdfs:label "Understands Conditions of Applicability"@en ,
+               "理解适用条件"@zh .
+
+###  http://example.org/talent-ontology#IdentifiesTransferableKnowledge
+:IdentifiesTransferableKnowledge rdf:type owl:Class ;
+    rdfs:subClassOf :KnowledgeTransferAbilityBehaviorIndicator ;
+    rdfs:comment "面对新的任务或问题时，从已有知识和经验中识别与当前情境相关的原理、方法或经验。"@zh ;
+    rdfs:label "Identifies Transferable Knowledge"@en ,
+               "识别可迁移知识"@zh .
+
+###  http://example.org/talent-ontology#AppliesExistingKnowledge
+:AppliesExistingKnowledge rdf:type owl:Class ;
+    rdfs:subClassOf :KnowledgeTransferAbilityBehaviorIndicator ;
+    rdfs:comment "将已经掌握的知识、方法和经验运用于不同于原学习情境的新任务或实际工作中。"@zh ;
+    rdfs:label "Applies Existing Knowledge"@en ,
+               "应用已有知识"@zh .
+
+###  http://example.org/talent-ontology#AdaptsKnowledgeApplication
+:AdaptsKnowledgeApplication rdf:type owl:Class ;
+    rdfs:subClassOf :KnowledgeTransferAbilityBehaviorIndicator ;
+    rdfs:comment "根据新任务的特点和实际条件，对已有知识和方法进行调整、组合或改进，避免机械照搬原有经验。"@zh ;
+    rdfs:label "Adapts Knowledge Application"@en ,
+               "灵活调整应用"@zh .
+
+###  http://example.org/talent-ontology#EvaluatesLearningOutcomes
+:EvaluatesLearningOutcomes rdf:type owl:Class ;
+    rdfs:subClassOf :LearningReflectionAbilityBehaviorIndicator ;
+    rdfs:comment "对照学习目标和预期要求，回顾自身的学习成果，判断知识和技能的掌握程度及实际学习效果。"@zh ;
+    rdfs:label "Evaluates Learning Outcomes"@en ,
+               "评价学习效果"@zh .
+
+###  http://example.org/talent-ontology#IdentifiesLearningGaps
+:IdentifiesLearningGaps rdf:type owl:Class ;
+    rdfs:subClassOf :LearningReflectionAbilityBehaviorIndicator ;
+    rdfs:comment "反思学习过程中出现的理解偏差、方法不足和能力短板，分析影响学习效果的原因。"@zh ;
+    rdfs:label "Identifies Learning Gaps"@en ,
+               "识别学习不足"@zh .
+
+###  http://example.org/talent-ontology#AdjustsLearningMethods
+:AdjustsLearningMethods rdf:type owl:Class ;
+    rdfs:subClassOf :LearningReflectionAbilityBehaviorIndicator ;
+    rdfs:comment "根据学习结果、发现的问题及获得的反馈，调整后续学习策略、方法和资源选择，改善学习效果。"@zh ;
+    rdfs:label "Adjusts Learning Methods"@en ,
+               "调整学习方法"@zh .
+
+###  http://example.org/talent-ontology#IdentifiesStressors
+:IdentifiesStressors rdf:type owl:Class ;
+    rdfs:subClassOf :StressCopingAbilityBehaviorIndicator ;
+    rdfs:comment "及时识别工作中引发压力的因素，判断压力来源及其影响，明确需要优先处理的问题。"@zh ;
+    rdfs:label "Identifies Stressors"@en ,
+               "识别压力来源"@zh .
+
+###  http://example.org/talent-ontology#UsesPositiveCopingStrategies
+:UsesPositiveCopingStrategies rdf:type owl:Class ;
+    rdfs:subClassOf :StressCopingAbilityBehaviorIndicator ;
+    rdfs:comment "面对工作压力时，能够拆解任务、调整工作节奏、聚焦可控事项，采取积极有效的方式应对压力。"@zh ;
+    rdfs:label "Uses Positive Coping Strategies"@en ,
+               "采取积极应对策略"@zh .
+
+###  http://example.org/talent-ontology#SeeksSupportResources
+:SeeksSupportResources rdf:type owl:Class ;
+    rdfs:subClassOf :StressCopingAbilityBehaviorIndicator ;
+    rdfs:comment "当自身资源不足或压力超出当前承受范围时，主动向他人寻求帮助，协调和利用必要资源应对压力。"@zh ;
+    rdfs:label "Seeks Support Resources"@en ,
+               "寻求支持资源"@zh .
+
+###  http://example.org/talent-ontology#FacesSetbacksConstructively
+:FacesSetbacksConstructively rdf:type owl:Class ;
+    rdfs:subClassOf :AdversityRecoveryAbilityBehaviorIndicator ;
+    rdfs:comment "遭遇失败或不利结果时，能够客观看待实际情况，接受暂时的挫折，不因一次失败而轻易放弃。"@zh ;
+    rdfs:label "Faces Setbacks Constructively"@en ,
+               "正视挫折"@zh .
+
+###  http://example.org/talent-ontology#RestoresActionReadiness
+:RestoresActionReadiness rdf:type owl:Class ;
+    rdfs:subClassOf :AdversityRecoveryAbilityBehaviorIndicator ;
+    rdfs:comment "经历挫折或负面事件后，能够逐步恢复工作状态和行动意愿，重新投入工作并推进后续任务。"@zh ;
+    rdfs:label "Restores Action Readiness"@en ,
+               "恢复行动状态"@zh .
+
+###  http://example.org/talent-ontology#SummarizesLessonsFromSetbacks
+:SummarizesLessonsFromSetbacks rdf:type owl:Class ;
+    rdfs:subClassOf :AdversityRecoveryAbilityBehaviorIndicator ;
+    rdfs:comment "从失败和不利经历中识别自身不足及外部原因，总结经验教训，并将其用于后续行动改进。"@zh ;
+    rdfs:label "Summarizes Lessons from Setbacks"@en ,
+               "总结挫折经验"@zh .
+
+###  http://example.org/talent-ontology#RecognizesEmotionalChanges
+:RecognizesEmotionalChanges rdf:type owl:Class ;
+    rdfs:subClassOf :EmotionalRegulationAbilityBehaviorIndicator ;
+    rdfs:comment "及时识别自身的情绪状态及其变化，了解引发情绪波动的因素，意识到情绪对判断和行为的影响。"@zh ;
+    rdfs:label "Recognizes Emotional Changes"@en ,
+               "觉察情绪变化"@zh .
+
+###  http://example.org/talent-ontology#RegulatesEmotionalResponses
+:RegulatesEmotionalResponses rdf:type owl:Class ;
+    rdfs:subClassOf :EmotionalRegulationAbilityBehaviorIndicator ;
+    rdfs:comment "面对焦虑、愤怒、失望等负面情绪时，采取适当方式调节情绪强度，避免冲动反应影响工作。"@zh ;
+    rdfs:label "Regulates Emotional Responses"@en ,
+               "调节情绪反应"@zh .
+
+###  http://example.org/talent-ontology#MaintainsAppropriateEmotionalExpression
+:MaintainsAppropriateEmotionalExpression rdf:type owl:Class ;
+    rdfs:subClassOf :EmotionalRegulationAbilityBehaviorIndicator ;
+    rdfs:comment "在工作交流和人际互动中，根据情境合理表达情绪，避免将负面情绪转化为不恰当的言语或行为。"@zh ;
+    rdfs:label "Maintains Appropriate Emotional Expression"@en ,
+               "保持适当表达"@zh .
+
+
+#################################################################
+#    Adaptability behavior indicators
+#################################################################
+
+###  http://example.org/talent-ontology#AdaptabilityBehaviorIndicator
+:AdaptabilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :SoftSkillBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在识别工作变化、调整工作方式，以及在不确定情境中灵活判断和行动方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Adaptability Behavior Indicator"@en ,
+               "适应能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#AdaptabilityToChangeBehaviorIndicator
+:AdaptabilityToChangeBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :AdaptabilityBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在识别工作要求变化、调整原有工作方式及适应新要求方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Adaptability to Change Behavior Indicator"@en ,
+               "变化适应能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#UncertaintyCopingAbilityBehaviorIndicator
+:UncertaintyCopingAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :AdaptabilityBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在识别不确定因素、灵活采取行动及根据情境变化动态调整应对方式方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Uncertainty Coping Ability Behavior Indicator"@en ,
+               "不确定性应对能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#RecognizesChangeRequirements
+:RecognizesChangeRequirements rdf:type owl:Class ;
+    rdfs:subClassOf :AdaptabilityToChangeBehaviorIndicator ;
+    rdfs:comment "及时关注工作环境、组织规则、任务目标及工作流程的变化，识别变化内容，并判断其对自身工作要求和行动安排的影响。"@zh ;
+    rdfs:label "Recognizes Change Requirements"@en ,
+               "识别变化要求"@zh .
+
+###  http://example.org/talent-ontology#AdjustsWorkMethods
+:AdjustsWorkMethods rdf:type owl:Class ;
+    rdfs:subClassOf :AdaptabilityToChangeBehaviorIndicator ;
+    rdfs:comment "根据新的工作要求和实际情况，主动调整原有的工作计划、方法和行为，改变不再适用的工作方式。"@zh ;
+    rdfs:label "Adjusts Work Methods"@en ,
+               "调整工作方式"@zh .
+
+###  http://example.org/talent-ontology#AdaptsToNewRequirements
+:AdaptsToNewRequirements rdf:type owl:Class ;
+    rdfs:subClassOf :AdaptabilityToChangeBehaviorIndicator ;
+    rdfs:comment "将新的工作要求、规则和流程落实到实际工作中，调整自身行为以适应新的工作环境和任务要求。"@zh ;
+    rdfs:label "Adapts to New Requirements"@en ,
+               "适应新的要求"@zh .
+
+###  http://example.org/talent-ontology#IdentifiesUncertaintyFactors
+:IdentifiesUncertaintyFactors rdf:type owl:Class ;
+    rdfs:subClassOf :UncertaintyCopingAbilityBehaviorIndicator ;
+    rdfs:comment "面对复杂或模糊的工作情境，识别尚未明确的信息、潜在变化及关键未知因素，区分已知信息与待确认事项。"@zh ;
+    rdfs:label "Identifies Uncertainty Factors"@en ,
+               "识别不确定因素"@zh .
+
+###  http://example.org/talent-ontology#TakesFlexibleAction
+:TakesFlexibleAction rdf:type owl:Class ;
+    rdfs:subClassOf :UncertaintyCopingAbilityBehaviorIndicator ;
+    rdfs:comment "在信息不完整或情况尚不明朗时，基于现有信息作出审慎判断，采取适当且可调整的行动，避免因不确定性而陷入被动。"@zh ;
+    rdfs:label "Takes Flexible Action"@en ,
+               "灵活采取行动"@zh .
+
+###  http://example.org/talent-ontology#DynamicallyAdjustsResponses
+:DynamicallyAdjustsResponses rdf:type owl:Class ;
+    rdfs:subClassOf :UncertaintyCopingAbilityBehaviorIndicator ;
+    rdfs:comment "随着新信息出现或情境变化，及时调整行动重点、工作安排和应对方式，保持工作推进的连续性。"@zh ;
+    rdfs:label "Dynamically Adjusts Responses"@en ,
+               "动态调整应对"@zh .
+
+
+#################################################################
+# Self-management behavior indicators
+#################################################################
+
+###  http://example.org/talent-ontology#SelfManagementBehaviorIndicator
+:SelfManagementBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :SoftSkillBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在自我控制、持续坚持、目标管理、任务管理及责任担当方面表现出的可观察工作行为指标。"@zh ;
+    rdfs:label "Self-Management Behavior Indicator"@en ,
+               "自我管理能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#SelfControlAbilityBehaviorIndicator
+:SelfControlAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :SelfManagementBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在抵制外部干扰、控制冲动行为及延迟即时满足方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Self-Control Ability Behavior Indicator"@en ,
+               "自我控制能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#PersistenceAbilityBehaviorIndicator
+:PersistenceAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :SelfManagementBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在保持持续投入、克服执行困难及坚持完成任务方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Persistence Ability Behavior Indicator"@en ,
+               "坚持能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#GoalManagementAbilityBehaviorIndicator
+:GoalManagementAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :SelfManagementBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在设定个人目标、分解阶段目标及跟踪目标进展方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Goal Management Ability Behavior Indicator"@en ,
+               "目标管理能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#TaskManagementAbilityBehaviorIndicator
+:TaskManagementAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :SelfManagementBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在规划任务安排、区分任务优先级、合理安排时间及跟踪任务进度方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Task Management Ability Behavior Indicator"@en ,
+               "任务管理能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#ResponsibilityTakingAbilityBehaviorIndicator
+:ResponsibilityTakingAbilityBehaviorIndicator rdf:type owl:Class ;
+    rdfs:subClassOf :SelfManagementBehaviorIndicator ;
+    rdfs:comment "用于组织和描述个体在履行工作承诺、主动承担责任及主动报告问题方面表现出的可观察行为指标。"@zh ;
+    rdfs:label "Responsibility-Taking Ability Behavior Indicator"@en ,
+               "责任担当能力行为指标"@zh .
+
+###  http://example.org/talent-ontology#ResistsExternalDistractions
+:ResistsExternalDistractions rdf:type owl:Class ;
+    rdfs:subClassOf :SelfControlAbilityBehaviorIndicator ;
+    rdfs:comment "工作过程中能够识别并减少无关信息、活动或环境干扰，将注意力保持在当前重要任务上。"@zh ;
+    rdfs:label "Resists External Distractions"@en ,
+               "抵制外部干扰"@zh .
+
+###  http://example.org/talent-ontology#ControlsImpulsiveBehavior
+:ControlsImpulsiveBehavior rdf:type owl:Class ;
+    rdfs:subClassOf :SelfControlAbilityBehaviorIndicator ;
+    rdfs:comment "在表达意见或采取行动前进行必要思考，避免因一时冲动而作出不恰当言行或影响工作判断。"@zh ;
+    rdfs:label "Controls Impulsive Behavior"@en ,
+               "控制冲动行为"@zh .
+
+###  http://example.org/talent-ontology#DelaysImmediateGratification
+:DelaysImmediateGratification rdf:type owl:Class ;
+    rdfs:subClassOf :SelfControlAbilityBehaviorIndicator ;
+    rdfs:comment "能够将重要工作要求和长期目标置于即时娱乐或短期便利之前，适当延后非必要活动，优先完成当前重要任务。"@zh ;
+    rdfs:label "Delays Immediate Gratification"@en ,
+               "延迟即时满足"@zh .
+
+###  http://example.org/talent-ontology#MaintainsSustainedEffort
+:MaintainsSustainedEffort rdf:type owl:Class ;
+    rdfs:subClassOf :PersistenceAbilityBehaviorIndicator ;
+    rdfs:comment "面对周期较长、重复性较强或需要持续精力的工作，能够保持稳定投入和必要努力。"@zh ;
+    rdfs:label "Maintains Sustained Effort"@en ,
+               "保持持续投入"@zh .
+
+###  http://example.org/talent-ontology#OvercomesExecutionDifficulties
+:OvercomesExecutionDifficulties rdf:type owl:Class ;
+    rdfs:subClassOf :PersistenceAbilityBehaviorIndicator ;
+    rdfs:comment "遇到工作阻碍、进展缓慢或执行困难时，主动寻找可行办法并持续推进，不轻易放弃。"@zh ;
+    rdfs:label "Overcomes Execution Difficulties"@en ,
+               "克服执行困难"@zh .
+
+###  http://example.org/talent-ontology#PersistsUntilTaskCompletion
+:PersistsUntilTaskCompletion rdf:type owl:Class ;
+    rdfs:subClassOf :PersistenceAbilityBehaviorIndicator ;
+    rdfs:comment "对已经承担或启动的任务持续跟进，克服一般困难，直至完成任务或根据实际情况作出合理调整。"@zh ;
+    rdfs:label "Persists Until Task Completion"@en ,
+               "坚持完成任务"@zh .
+
+###  http://example.org/talent-ontology#SetsPersonalGoals
+:SetsPersonalGoals rdf:type owl:Class ;
+    rdfs:subClassOf :GoalManagementAbilityBehaviorIndicator ;
+    rdfs:comment "根据工作职责和要求设定明确、具体且可实现的个人目标，明确预期成果或完成标准。"@zh ;
+    rdfs:label "Sets Personal Goals"@en ,
+               "设定个人目标"@zh .
+
+###  http://example.org/talent-ontology#BreaksDownGoalsIntoStages
+:BreaksDownGoalsIntoStages rdf:type owl:Class ;
+    rdfs:subClassOf :GoalManagementAbilityBehaviorIndicator ;
+    rdfs:comment "将较长期或总体目标分解为阶段性目标或关键里程碑，明确各阶段需要达成的成果。"@zh ;
+    rdfs:label "Breaks Down Goals into Stages"@en ,
+               "分解阶段目标"@zh .
+
+###  http://example.org/talent-ontology#TracksGoalProgress
+:TracksGoalProgress rdf:type owl:Class ;
+    rdfs:subClassOf :GoalManagementAbilityBehaviorIndicator ;
+    rdfs:comment "定期对照目标和完成标准检查进展，识别实际结果与预期之间的差距，并根据情况调整目标实现计划。"@zh ;
+    rdfs:label "Tracks Goal Progress"@en ,
+               "跟踪目标进展"@zh .
+
+###  http://example.org/talent-ontology#PlansTaskArrangements
+:PlansTaskArrangements rdf:type owl:Class ;
+    rdfs:subClassOf :TaskManagementAbilityBehaviorIndicator ;
+    rdfs:comment "将工作要求转化为具体任务，明确任务步骤、执行顺序、相互依赖关系及必要安排。"@zh ;
+    rdfs:label "Plans Task Arrangements"@en ,
+               "规划任务安排"@zh .
+
+###  http://example.org/talent-ontology#PrioritizesTasks
+:PrioritizesTasks rdf:type owl:Class ;
+    rdfs:subClassOf :TaskManagementAbilityBehaviorIndicator ;
+    rdfs:comment "根据任务的重要性、紧急程度、完成期限及相互依赖关系，合理确定任务执行的先后顺序。"@zh ;
+    rdfs:label "Prioritizes Tasks"@en ,
+               "区分任务优先级"@zh .
+
+###  http://example.org/talent-ontology#AllocatesTimeReasonably
+:AllocatesTimeReasonably rdf:type owl:Class ;
+    rdfs:subClassOf :TaskManagementAbilityBehaviorIndicator ;
+    rdfs:comment "估算任务所需时间，结合工作量、优先级和完成期限安排时间，为重要任务预留必要的执行时段。"@zh ;
+    rdfs:label "Allocates Time Reasonably"@en ,
+               "合理安排时间"@zh .
+
+###  http://example.org/talent-ontology#TracksTaskProgress
+:TracksTaskProgress rdf:type owl:Class ;
+    rdfs:subClassOf :TaskManagementAbilityBehaviorIndicator ;
+    rdfs:comment "持续跟踪任务执行状态和完成时限，及时发现进度偏差并调整安排，推动任务按期完成。"@zh ;
+    rdfs:label "Tracks Task Progress"@en ,
+               "跟踪任务进度"@zh .
+
+###  http://example.org/talent-ontology#FulfillsWorkCommitments
+:FulfillsWorkCommitments rdf:type owl:Class ;
+    rdfs:subClassOf :ResponsibilityTakingAbilityBehaviorIndicator ;
+    rdfs:comment "对接受或作出的工作承诺认真履行，按照约定的时间和质量要求完成所承担的工作。"@zh ;
+    rdfs:label "Fulfills Work Commitments"@en ,
+               "履行工作承诺"@zh .
+
+###  http://example.org/talent-ontology#TakesResponsibilityProactively
+:TakesResponsibilityProactively rdf:type owl:Class ;
+    rdfs:subClassOf :ResponsibilityTakingAbilityBehaviorIndicator ;
+    rdfs:comment "对职责范围内的工作及其结果主动负责，不推诿、不回避自身应承担的责任。"@zh ;
+    rdfs:label "Takes Responsibility Proactively"@en ,
+               "主动承担责任"@zh .
+
+###  http://example.org/talent-ontology#ReportsProblemsProactively
+:ReportsProblemsProactively rdf:type owl:Class ;
+    rdfs:subClassOf :ResponsibilityTakingAbilityBehaviorIndicator ;
+    rdfs:comment "工作出现差错、延误、风险或无法按预期推进时，及时、如实报告情况，并主动跟进处理。"@zh ;
+    rdfs:label "Reports Problems Proactively"@en ,
+               "主动报告问题"@zh .
